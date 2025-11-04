@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bedrock-deepeval-demo
+
+  ai:
+    bedrock:
+      aws:
+        # Region can be overridden via environment variable: AWS_REGION or SPRING_AI_BEDROCK_AWS_REGION
+        region: ${AWS_REGION:eu-central-1}
+        # AWS credentials - can be set in application.yml or via environment variables
+        # If not set, falls back to AWS Default Credentials Provider Chain
+        access-key: ${AWS_ACCESS_KEY_ID:}
+        secret-key: ${AWS_SECRET_ACCESS_KEY:}
+
+      anthropic:
+        claude:
+          chat:
+            enabled: true
+            # Default model - override via SPRING_AI_BEDROCK_ANTHROPIC_CLAUDE_CHAT_MODEL
+            model: ${BEDROCK_MODEL_ID:anthropic.claude-3-5-sonnet-20240620-v1:0}
+            options:
+              temperature: 0.7
+              max-tokens: 2048
+
+# Evaluation settings
+evaluation:
+  output-dir: ${EVAL_OUTPUT_DIR:evaluation}
+  dataset-file: ${EVAL_DATASET_FILE:eval_dataset.json}
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.example.deepevaldemo: DEBUG
+    org.springframework.ai: DEBUG

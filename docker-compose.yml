@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  bedrock-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bedrock-deepeval-demo
+    ports:
+      - "8080:8080"
+    environment:
+      # AWS Configuration - override these with your values
+      # Option 1: Use AWS credentials directly (not recommended for production)
+      # AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      # AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      # AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+
+      # Option 2: Use AWS profile (mount ~/.aws as volume)
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+
+      # Bedrock Model Configuration
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-anthropic.claude-3-5-sonnet-20240620-v1:0}
+
+      # Spring AI Bedrock Configuration
+      SPRING_AI_BEDROCK_AWS_REGION: ${AWS_REGION:-eu-central-1}
+      SPRING_AI_BEDROCK_ANTHROPIC_CLAUDE_CHAT_MODEL: ${BEDROCK_MODEL_ID:-anthropic.claude-3-5-sonnet-20240620-v1:0}
+
+      # Evaluation settings
+      EVAL_OUTPUT_DIR: /app/evaluation
+      EVAL_DATASET_FILE: eval_dataset.json
+
+    volumes:
+      # Mount AWS credentials (for profile-based auth)
+      - ~/.aws:/root/.aws:ro
+      # Mount evaluation directory to persist data
+      - ./evaluation:/app/evaluation
+
+    restart: unless-stopped
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s

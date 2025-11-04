@@ -1,0 +1,38 @@
+Company Overview
+Our company, TechCorp Solutions, was founded in 2015 and specializes in cloud-native enterprise software.
+The CEO is Alice Smith, who joined the company in 2018 after leading product development at a Fortune 500 tech company.
+
+Product Information
+Our flagship product is CloudSync Pro, a real-time data synchronization platform for distributed systems.
+CloudSync Pro supports over 50 different data sources including PostgreSQL, MySQL, MongoDB, and S3.
+The platform uses event-driven architecture with Apache Kafka as the message broker.
+
+Pricing and Plans
+We offer three pricing tiers: Starter at $99/month, Professional at $299/month, and Enterprise with custom pricing.
+The Starter plan includes up to 10 data sources and 100GB of monthly sync volume.
+Professional plan users get priority support with 24-hour response time guarantee.
+Enterprise customers receive dedicated account management and custom SLA agreements.
+
+Technical Support
+Our support team is available Monday through Friday, 9 AM to 6 PM EST.
+Premium support with 24/7 availability is included in Professional and Enterprise plans.
+All support requests should be submitted through our ticketing system at support.techcorp.com.
+The average first response time for Starter plan tickets is 48 hours.
+
+Security and Compliance
+TechCorp Solutions is SOC 2 Type II certified and GDPR compliant.
+All data is encrypted in transit using TLS 1.3 and at rest using AES-256 encryption.
+We perform quarterly penetration testing and annual security audits.
+Customer data is stored in AWS regions with configurable data residency options.
+
+Integration Capabilities
+CloudSync Pro provides REST APIs and SDKs for Java, Python, and Node.js.
+Webhook support allows real-time notifications for sync events and errors.
+We maintain official integrations with Salesforce, HubSpot, and ServiceNow.
+Custom integrations can be built using our GraphQL API introduced in version 3.0.
+
+Company Culture
+We believe in remote-first work culture with team members across 15 countries.
+The engineering team follows agile methodology with two-week sprint cycles.
+Our company values are: Innovation, Transparency, Customer Success, and Continuous Learning.
+We invest 10% of engineering time in technical debt reduction and tooling improvements.
